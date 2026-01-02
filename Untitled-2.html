@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Portal</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  background: #f4f6f9;
+}
+nav {
+  background: #1e1e2f;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+nav a:hover {
+  color: #00d9ff;
+}
+section {
+  display: none;
+  padding: 40px;
+  animation: fade 0.5s;
+}
+.active {
+  display: block;
+}
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+h1 {
+  margin-bottom: 20px;
+}
+button {
+  padding: 10px 20px;
+  background: #1e1e2f;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button:hover {
+  background: #00d9ff;
+}
+input, textarea {
+  width: 300px;
+  padding: 10px;
+  margin: 10px 0;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 350px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('about')">About</a>
+  <a onclick="showPage('blog')">Blog</a>
+  <a onclick="showPage('contact')">Contact</a>
+  <a onclick="showPage('signup')">Signup</a>
+  <a onclick="showPage('login')">Login</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h1>Welcome to Student Portal</h1>
+  <p>This is a mini project using HTML, CSS and JavaScript.</p>
+  <button onclick="welcome()">Click Me</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h1>About Us</h1>
+  <p>We help students learn web development through projects.</p>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <h1>Blog</h1>
+  <div class="card">
+    <h3>Why Learn JavaScript?</h3>
+    <p>JavaScript makes websites interactive and dynamic.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h1>Contact Us</h1>
+  <input type="text" id="name" placeholder="Your Name"><br>
+  <textarea placeholder="Message"></textarea><br>
+  <button onclick="contactAlert()">Send Message</button>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup">
+  <h1>Signup</h1>
+  <input type="text" id="suName" placeholder="Username"><br>
+  <input type="password" id="suPass" placeholder="Password"><br>
+  <button onclick="signup()">Register</button>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+  <h1>Login</h1>
+  <input type="text" id="liName" placeholder="Username"><br>
+  <input type="password" id="liPass" placeholder="Password"><br>
+  <button onclick="login()">Login</button>
+</section>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+}
+
+function welcome() {
+  alert("Welcome to the Student Portal!");
+}
+
+function contactAlert() {
+  alert("Message sent successfully!");
+}
+
+function signup() {
+  let user = document.getElementById("suName").value;
+  let pass = document.getElementById("suPass").value;
+  if (user && pass) {
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+    alert("Signup successful!");
+    showPage("login");
+  } else {
+    alert("Please fill all fields");
+  }
+}
+
+function login() {
+  let user = document.getElementById("liName").value;
+  let pass = document.getElementById("liPass").value;
+  if (
+    user === localStorage.getItem("username") &&
+    pass === localStorage.getItem("password")
+  ) {
+    alert("Login successful!");
+    showPage("home");
+  } else {
+    alert("Invalid credentials");
+  }
+}
+</script>
+
+</body>
+</html>
